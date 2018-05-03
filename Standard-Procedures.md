@@ -52,4 +52,28 @@ correctly. You find your table in the following path:
     /PostgreSQL/Databases/4members/Schemas/public/Tables
     ```
 
-6. 
+6. In the `server/seed` directory create a file `tablename.json`. In this
+json file create an array of table rows (objects) to populate your table.
+Here's an example of table `roles`:
+
+    ```
+    [
+        {
+            "name": "admin",
+            "dsc" : "can create/enable/disable users and their privileges"
+        },
+        {
+            "name": "superuser",
+            "dsc" : "can create/update/delete code tables and customization parameters"
+        },
+        {
+            "name": "user",
+            "dsc" : "regular user of the application"
+        }
+    ]
+    ````
+
+    _**NOTE**: If `id` is not provided, 4member's API will automatically create a unique `id`
+    for each record. If `active` is not provided, `active` will automatically be set to `true`. 
+
+7. 
