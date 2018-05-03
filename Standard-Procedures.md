@@ -86,4 +86,18 @@ Here's an example of table `roles`:
     Thus if `active` is `null` or `undefined` it will automatically be set to `true`, which is handy but
     uncommon!_
 
-7. 
+7. Create table access methods. Start by creating a `TableNameHelpers.js` file in directory `server/src/db`.
+In the helper file implement standard methods like these:
+
+    ```
+    findById()
+    findByName()
+    insert(id, ..., active)
+    update(id, ..., active)
+    updateColumn(id, columnValue)
+    delete(id)
+    activate(id)
+    inactivate(id)
+    ```
+
+8. 
