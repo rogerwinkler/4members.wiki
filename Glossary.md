@@ -1,1 +1,17 @@
-## Glossary
+The following are translations of acronyms to written words. If you
+need more information on any of these, please try https://www.wikipedia.org/.
+
+Acronym | Description
+------- | -----------
+API     | Application Programmable Interface
+CORS    | Cross-Origin Resource Sharing
+CSS     | Cascading Style Sheet
+DDL     | Data Definition Language
+E2E     | End-to-End (Testing)
+HTML    | Hypertext Markup Language
+HTTP    | Hypertext Transport Protocol
+JS      | Javascript
+jwt     | Json Web Token
+npm     | Node Package Manager
+SPA     | Single Page Application
+SQL     | Standard Query Language (defined to query relational databases)
