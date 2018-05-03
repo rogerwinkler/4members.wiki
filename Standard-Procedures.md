@@ -80,6 +80,10 @@ Here's an example of table `roles`:
     ````
 
     _**NOTE**: If `id` is not provided, 4member's API will automatically create a unique `id`
-    for each record. If `active` is not provided, `active` will automatically be set to `true`._ 
+    for each record. If `active` is not provided, `active` will automatically be set to `true`!_
+
+    _**NOTE**: No matter to what `active` is set, unless it is set to `false`, it will be set to `true`.
+    Thus if `active` is `null` or `undefined` it will automatically be set to `true`, which is handy but
+    uncommon!_
 
 7. 
