@@ -87,7 +87,7 @@ Here's an example of table `roles`:
     uncommon!_
 
 7. Create table access methods. Start by creating a `TableNameHelpers.js` file in directory `server/src/db`.
-In the helper file implement standard methods like these:
+In this helper file implement standard methods like these:
 
     ```
     findById()
