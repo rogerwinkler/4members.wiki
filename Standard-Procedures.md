@@ -74,6 +74,6 @@ Here's an example of table `roles`:
     ````
 
     _**NOTE**: If `id` is not provided, 4member's API will automatically create a unique `id`
-    for each record. If `active` is not provided, `active` will automatically be set to `true`. 
+    for each record. If `active` is not provided, `active` will automatically be set to `true`._ 
 
 7. 
