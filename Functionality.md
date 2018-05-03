@@ -1,3 +1,3 @@
-# Introduction
-# Philosophy
-# Overview
+## Introduction
+## Philosophy
+## Overview
