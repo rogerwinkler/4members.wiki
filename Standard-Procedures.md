@@ -21,5 +21,19 @@ columns as required:
     };
     grant select, insert, update on table tablename to public;
     ```
-3. hhhhhkglfgg	
+3. Include the newly created script `ct_tablename.sql` to the master script `master.sql`. 
+Be careful to respect dependencies. For instance if your script references foreign keys,
+put it after the script that creates the referenced table:
 
+    ```
+    /* This master sql script file is used to create all 4members database objects in
+       dependable order */
+    \i ct_access_codes.sql
+    \i ct_roles.sql
+    \i ct_roles_access_codes.sql
+    \i ct_users.sql
+    \i ct_users_roles.sql
+    \i ct_tablename.sql
+    ```
+
+4. 
