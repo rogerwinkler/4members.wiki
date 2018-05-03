@@ -1,1 +1,3 @@
-# Functionality
+# Introduction
+# Philosophy
+# Overview
