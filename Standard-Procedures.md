@@ -130,4 +130,17 @@ in `server/seed/index.js`. See an example of `function loadRoles()` here:
     }
     ```
 
-9. 
+9. Call your `loadTable()` function in the main routine of `server/seed/index.js`. Here's
+an example:
+
+    ```
+    ////////////////////////////////////////////////////////////////////
+    // MAIN FUNCTION RUNNING ALL OF THE LOADING FUNCTIONS ABOVE....
+    ////////////////////////////////////////////////////////////////////
+    (async () => {
+        await loadAcessCodes()
+        await loadRoles()
+    })().catch(e => console.error(e.stack))
+    ```
+
+10. 
