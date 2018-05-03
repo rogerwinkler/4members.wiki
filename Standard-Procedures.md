@@ -26,8 +26,8 @@ Be careful to respect dependencies. For instance if your script references forei
 put it after the script that creates the referenced table:
 
     ```
-    /* This master sql script file is used to create all 4members database objects in
-       dependable order */
+    /* This master sql script file is used to create all 4members database 
+    objects in dependable order */
     \i ct_access_codes.sql
     \i ct_roles.sql
     \i ct_roles_access_codes.sql
