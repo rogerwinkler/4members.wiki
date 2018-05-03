@@ -104,8 +104,10 @@ In this helper file implement standard methods like these:
     inactivate(id)                // sets active to false of the record of the given id
     ```
 
-8. Now that you have the helper functions available, you can implement function `loadTable`
-in `server/seed/index.js`. See an example of `function loadRoles()` here:
+8. You're done. There are your data access helper functions for the new table. If
+you like you can go on and create load funtions to populate the new table.
+Implement function `loadTable` in `server/seed/index.js`. See an example 
+of `function loadRoles()` here:
 
     ```
     ////////////////////////////////////////////////////////////////////
@@ -131,7 +133,7 @@ in `server/seed/index.js`. See an example of `function loadRoles()` here:
     ```
 
 9. Call your `loadTable()` function in the main routine of `server/seed/index.js`. Here's
-an example:
+again an example with `loadRoles()`:
 
     ```
     ////////////////////////////////////////////////////////////////////
@@ -142,5 +144,3 @@ an example:
         await loadRoles()
     })().catch(e => console.error(e.stack))
     ```
-
-10. 
