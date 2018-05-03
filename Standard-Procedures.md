@@ -52,7 +52,30 @@ correctly. You find your table in the following path:
     /PostgreSQL/Databases/4members/Schemas/public/Tables
     ```
 
-6. In the `server/seed` directory create a file `tablename.json`. In this
+7. Create table access methods. Start by creating a `TableNameHelpers.js` file in directory `server/src/db`.
+In this helper file implement standard methods like these:
+
+    ```
+    findById(id)                  // returns the record of the given id 
+    findByColumn(columnValue)     // returns records of the given value in the 
+                                  // respective column
+    insert(id, ..., active)       // inserts a new record, id is created if not
+                                  // provided, unless active is set to false it 
+                                  // is set to true 
+    update(id, ..., active)       // updates the record of the given id, if active
+                                  // is not set to false, it will be set to true
+    updateColumn(id, columnValue) // updates a column of a record by the given value
+    delete(id)                    // deletes the record of the given id
+    activate(id)                  // sets active to true of the record of the given id
+    inactivate(id)                // sets active to false of the record of the given id
+    ```
+
+There you go. There are your data access helper functions for the new table. If
+you like you can go on and create seed data and load funtions to populate the new table.
+
+
+### Populating Tables with Seed Data
+1. In the `server/seed` directory create a file `tablename.json`. In this
 json file create an array of table rows (objects) to populate your table.
 Here's an example of table `roles`:
 
@@ -86,28 +109,8 @@ Here's an example of table `roles`:
     Thus if `active` is `null` or `undefined` it will automatically be set to `true`, which is handy but
     uncommon!_
 
-7. Create table access methods. Start by creating a `TableNameHelpers.js` file in directory `server/src/db`.
-In this helper file implement standard methods like these:
-
-    ```
-    findById(id)                  // returns the record of the given id 
-    findByColumn(columnValue)     // returns records of the given value in the 
-                                  // respective column
-    insert(id, ..., active)       // inserts a new record, id is created if not
-                                  // provided, unless active is set to false it 
-                                  // is set to true 
-    update(id, ..., active)       // updates the record of the given id, if active
-                                  // is not set to false, it will be set to true
-    updateColumn(id, columnValue) // updates a column of a record by the given value
-    delete(id)                    // deletes the record of the given id
-    activate(id)                  // sets active to true of the record of the given id
-    inactivate(id)                // sets active to false of the record of the given id
-    ```
-
-8. You're done. There are your data access helper functions for the new table. If
-you like you can go on and create load funtions to populate the new table.
-Implement function `loadTable` in `server/seed/index.js`. See an example 
-of `function loadRoles()` here:
+2. Create a `loadTable()` function in file `server/seed/index.js`. See an example of
+load function `loadRoles()`:
 
     ```
     ////////////////////////////////////////////////////////////////////
@@ -132,7 +135,7 @@ of `function loadRoles()` here:
     }
     ```
 
-9. Call your `loadTable()` function in the main routine of `server/seed/index.js`. Here's
+3. Call your `loadTable()` function in the main routine of `server/seed/index.js`. Here's
 again an example with `loadRoles()`:
 
     ```
@@ -144,3 +147,5 @@ again an example with `loadRoles()`:
         await loadRoles()
     })().catch(e => console.error(e.stack))
     ```
+
+4. Call `npm run seed` from the `server` directory to populate your tables.
