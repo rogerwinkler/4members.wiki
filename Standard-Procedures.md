@@ -1,6 +1,7 @@
 #### Quick Links
 - [Implementing Data Access Methods of New Tables](#implementing-data-access-methods-of-new-tables)
 - [Populating Tables with Seed Data](#populating-tables-with-seed-data)
+- [Regression Testing Data Access Methods](#regression-testing-data-access-methods)
 
 
 ## Implementing Data Access Methods of New Tables
@@ -149,3 +150,6 @@ again an example with `loadRoles()`:
     ```
 
 4. Call `npm run seed` from the `server` directory to populate your tables.
+
+## Regression Testing Data Access Methods
+
