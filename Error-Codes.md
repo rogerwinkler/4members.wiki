@@ -1,5 +1,4 @@
-# Error Codes
-## Database Errors
+# Database Errors
 
 Error Code | Message | Description
 ---------- | ------- | -----------
