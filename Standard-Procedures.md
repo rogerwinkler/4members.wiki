@@ -104,4 +104,30 @@ In this helper file implement standard methods like these:
     inactivate(id)                // sets active to false of the record of the given id
     ```
 
-8. 
+8. Now that you have the helper functions available, you can implement function `loadTable`
+in `server/seed/index.js`. See an example of `function loadRoles()` here:
+
+    ```
+    ////////////////////////////////////////////////////////////////////
+    // async function loadRoles () {}
+    ////////////////////////////////////////////////////////////////////
+    const roles = require('./roles.json')
+    const RolesHelpers = require('../src/db/RolesHelpers')
+    
+    async function loadRoles () {
+        for (var i=0; i<roles.length; i++) {
+            try {
+                const res = await RolesHelpers.insert(null, roles[i].name, roles[i].dsc, true)
+                if (res.error) {
+                    console.log('Error ' + res.error.code + ': ' + res.error.msg + '.')
+                } else {
+                    console.log('Success: Role "' + roles[i].name + '" inserted.')
+                }
+            } catch(e) {
+                console.log(e.stack)
+            }
+        }
+    }
+    ```
+
+9. 
