@@ -36,4 +36,13 @@ put it after the script that creates the referenced table:
     \i ct_tablename.sql
     ```
 
-4. 
+4. In order to create the new table, you can either re-create the whole database:
+
+    ```
+    bash ct_db_4members.sh
+    ```
+
+    or run the `master.sql` script to re-create all objects of the database 
+    or just run `ct_tablename.sql` via `psql`.
+
+5. 
