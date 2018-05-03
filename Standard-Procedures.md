@@ -42,7 +42,7 @@ put it after the script that creates the referenced table:
     bash ct_db_4members.sh
     ```
 
-    or run the `master.sql` script to re-create all objects of the database 
-    or just run `ct_tablename.sql` via `psql`.
+    Or run the `master.sql` script to re-create all objects of the database 
+    or just run `ct_tablename.sql` to create table `tablename` via `psql`.
 
 5. 
