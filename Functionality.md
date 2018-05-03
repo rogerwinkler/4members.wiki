@@ -1,3 +1,2 @@
 ## Introduction
-## Philosophy
-## Overview
+## Module Overview
