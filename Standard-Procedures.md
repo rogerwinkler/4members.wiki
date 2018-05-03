@@ -90,14 +90,18 @@ Here's an example of table `roles`:
 In this helper file implement standard methods like these:
 
     ```
-    findById()
-    findByName()
-    insert(id, ..., active)
-    update(id, ..., active)
-    updateColumn(id, columnValue)
-    delete(id)
-    activate(id)
-    inactivate(id)
+    findById(id)                  // returns the record of the given id 
+    findByColumn(columnValue)     // returns records of the given value in the 
+                                  // respective column
+    insert(id, ..., active)       // inserts a new record, id is created if not
+                                  // provided, unless active is set to false it 
+                                  // is set to true 
+    update(id, ..., active)       // updates the record of the given id, if active
+                                  // is not set to false, it will be set to true
+    updateColumn(id, columnValue) // updates a column of a record by the given value
+    delete(id)                    // deletes the record of the given id
+    activate(id)                  // sets active to true of the record of the given id
+    inactivate(id)                // sets active to false of the record of the given id
     ```
 
 8. 
