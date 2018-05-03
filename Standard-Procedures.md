@@ -1,10 +1,9 @@
-## Standard Procedures
+#### Quick Links
+- [Implementing Data Access Methods of New Tables](#implementing-data-access-methods-of-new-tables)
+- [Populating Tables with Seed Data](#populating-tables-with-seed-data)
 
-[Implementing Data Access Methods of New Tables](#implementing-data-access-methods-of-new-tables)
-[Populating Tables with Seed Data](#populating-tables-with-seed-data)
 
-
-### Implementing Data Access Methods of New Tables
+## Implementing Data Access Methods of New Tables
 1. Go to directory `4members/db/` and create a file according to the following naming convention `ct_tablename.sql`, where `ct_` is short for `create`.
 
 2. Fill `ct_tablename.sql` according to the following template. Most tables will have an `id` as primary
@@ -75,7 +74,7 @@ There you go. There are your data access helper functions for the new table. If
 you like you can go on and create seed data and load funtions to populate the new table.
 
 
-### Populating Tables with Seed Data
+## Populating Tables with Seed Data
 1. In the `server/seed` directory create a file `tablename.json`. In this
 json file create an array of table rows (objects) to populate your table.
 Here's an example of table `roles`:
