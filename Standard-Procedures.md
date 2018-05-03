@@ -48,8 +48,8 @@ put it after the script that creates the referenced table:
 5. In *pgAdmin* you can check if your table has been created successfully and
 correctly. You find your table in the following path:
 
-    '''
+    ```
     /PostgreSQL/Databases/4members/Schemas/public/Tables
-    '''
+    ```
 
 6. 
