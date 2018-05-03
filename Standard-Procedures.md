@@ -1,7 +1,7 @@
 ## Standard Procedures
 
 [Implementing Data Access Methods of New Tables](#Implementing-Data-Access-Methods-of-New-Tables)
-
+[Populating Tables with Seed Data](#Populating-Tables-with-Seed-Data)
 
 
 ### Implementing Data Access Methods of New Tables
