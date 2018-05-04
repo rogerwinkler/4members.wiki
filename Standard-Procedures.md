@@ -154,6 +154,7 @@ again an example with `loadRoles()`:
 
 4. Call `npm run seed` from the `server` directory to populate your tables.
 
+
 ## Regression Testing of Data Access Methods
 
 1. Create a json file `tablename.json` in directory `server/test`. Here is the example
@@ -177,7 +178,7 @@ of `roles.json`:
     ```
 
     _**NOTE**: columns "id" and "active" are not provided. The IDs will be set to 
-    the next available IDs. "active" will be set to true.
+    the next available IDs. "active" will be set to true._
 
 2. Create a file `testTablenameHelpers.js` in directory `server/test`. This file
 includes the file `TablenameHelpers.js` containing the data access methods and 
