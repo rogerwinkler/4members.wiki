@@ -7,6 +7,7 @@ API     | Application Programmable Interface
 CORS    | Cross-Origin Resource Sharing
 CSS     | Cascading Style Sheet
 DDL     | Data Definition Language
+Dsc     | Description
 E2E     | End-to-End (Testing)
 HTML    | Hypertext Markup Language
 HTTP    | Hypertext Transport Protocol
