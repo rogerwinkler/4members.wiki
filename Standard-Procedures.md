@@ -153,3 +153,92 @@ again an example with `loadRoles()`:
 
 ## Regression Testing Data Access Methods
 
+1. Create a json file `tablename.json` in directory `server/test`. Here is the example
+of `roles.json`:
+
+    ```
+    [
+        {
+            "name": "testadmin",
+            "dsc" : "test description of testadmin"
+        },
+        {
+            "name": "testsuperuser",
+            "dsc" : "test description of testsuperuser"
+        },
+        {
+            "name": "testuser",
+            "dsc" : "test description of testuser"
+        }
+    ]
+    ```
+
+    _**NOTE**: columns "id" and "active" are not provided. The IDs will be set to 
+    the next available IDs. "active" will be set to true.
+
+2. Create a file `testTablenameHelpers.js` in directory `server/test`. This file
+includes the file `TablenameHelpers.js` containing the data access methods and 
+the json file with the test data sets `tablename.json`. Here are the entries for
+table roles in file `testRolesHelpers.js`:
+
+    ```
+    const RolesHelpers = require('../src/db/RolesHelpers')
+    const roles = require('./roles.json')
+    ```
+
+2. Define a array variable `testIDs` to keep track of the generated test records:
+
+    ```
+    var testIDs = []
+    ```
+
+3. Write the helper functions required to test the data access methods. Here's an
+example from `testRolesHelpers.js`. Note the naming conventions and the decoration
+added to create a verbose log:
+
+    ```
+    // test findByName()
+    // fills testIDs[] 
+    async function test_findByName () {
+      console.log('. *** START *** findByName() test roles...')
+      testIDs =[]
+      for (var i=0; i<roles.length; i++) {
+        const rows = await RolesHelpers.findByName(roles[i].name)
+        if (rows.length>0) { 
+          console.log('.. role found: id=' + rows[0].id + ', name="' + rows[0].name + '"')
+          testIDs.push(rows[0].id)
+        } else {
+          console.log('.. role of name="' + roles[i].name + '" not found')
+        }
+      }
+      console.log('.. testIDs', testIDs)
+      console.log('. *** END **** findByName() test roles...')
+    }
+    ```
+
+4. Finally export method `test()` that can then be called from your test
+orchestration routine. Here again an example from `testRolesHelpers.js`:
+
+    ```
+    module.exports = {
+      async test () {
+        console.log('START TEST ***** RolesHelpers (roles) *****')
+        await test_findByName()
+        await test_delete()
+        await test_insert()
+        await test_findById()
+        await test_update()
+        await test_delete()
+        await test_insert()
+        await test_updateName()
+        await test_delete()
+        await test_insert()
+        await test_updateDsc()
+        await test_delete()
+        await test_insert()
+        await test_inactivate()
+        await test_activate()
+        console.log('END  TEST ***** RolesHelpers (roles) *****')   
+      } 
+    }
+    ```
