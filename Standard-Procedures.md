@@ -1,3 +1,6 @@
+Standard procedures give a quick overview of common and repetitive tasks. _(Remark: May be somebody
+will write generators for some of them)._
+
 #### Quick Links
 - [Implementing Data Access Methods of New Tables](#implementing-data-access-methods-of-new-tables)
 - [Populating Tables with Seed Data](#populating-tables-with-seed-data)
