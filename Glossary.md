@@ -4,6 +4,7 @@ need more information on any of these, please try https://www.wikipedia.org/.
 Acronym | Description
 ------- | -----------
 API     | Application Programmable Interface
+BDD     | Behaviour-Driven Development
 CORS    | Cross-Origin Resource Sharing
 CSS     | Cascading Style Sheet
 DDL     | Data Definition Language
@@ -16,3 +17,4 @@ jwt     | Json Web Token
 npm     | Node Package Manager
 SPA     | Single Page Application
 SQL     | Standard Query Language (defined to query relational databases)
+TDD     | Test-Driven Development

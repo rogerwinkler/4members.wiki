@@ -15,18 +15,24 @@ The overall architecture of 4members follows a client-server approach and is mic
 The decision to use Node (and NPM) on the server was well thought over and chosen in order to be able to use Javascript on the server side as well as on the client side in order to make life a little bit easier for developers working on both ends. 
 
 That's also the reason we decided on implementing the data access methods completely im Javascript on Node and 
-forget about stored procedures in the underlying PostgreSQL database. This may not be as well performing, but
-it would make our lives easier, if we had to switch the database backend to a different flavour.
+forget about stored procedures in the underlying PostgreSQL database. This may (or may not) have some performance
+disadvantages. But the advantage of using Javascript as much as possible should outweigh this handicap. 
 
-Thus besides SQL and the database DDL no additional programming language skills besides Javascript are required.
+This said, we decided to use ProgreSQL DDL and `.sql` scripts to define database objects over the use of
+respective Javascript libraries like Knex.js. This of course contradicts the above mentioned statement of 
+using Javascript as much as possible. But we beliebe this to be an acceptable exception to the rule.
+DDL is just perfect for the job on such a relational database heavy project and offers major advantages.
+
+Thus besides SQL and the PostgreSQL DDL no additional programming language skills besides Javascript are 
+required.
 
 
 # The Backend / The Server
 
 ## Database Server
-We decided on using a relational database in the back since a membership management solution like 4members is a data-centric application.
-
-PostgreSQL is used as persistent storage in the back. PostgreSQL is a widely used relational database in the open source software arena. It’s been around for quite some time and hence is very solid, stable and reliable. PostgreSQL has been ported to most every unix dialect. It runs on Linux which is important to deploy the server from a (hopefully) free-of-charge cloud application platform, like for instance Heroku.
+We decided on using a relational database in the back since a membership management solution like 4members is a data-centric application. PostgreSQL is used as persistent storage in the back. It is a widely used in the open
+source software arena. It’s been around for quite some time and hence is very solid, stable and reliable. PostgreSQL has been ported to most every unix dialect. It runs on Linux which is important to later be deployed
+on (hopefully) free-of-charge servers in the cloud, like for instance Heroku.
 
 ##	Web Server
 Express on top of Node is used to serve HTTP-Requests coming over the network (Internet). The served routes include the version of the API (for example “.../api/v1.12/...”) to allow to run different versions of the API concurrently and thus allow clients/users to transition between releases smoothly.
@@ -38,6 +44,28 @@ Passwords are hashed and compared by use of the well known and largely accepted 
 
 Third-party authentication, for instance through a Facebook or Twitter account,  is based on Passport and jwt.
 
+## Debuging
+Node module `debug` is used to toggle the debug output for different parts of the server modules as well as 
+the modules as a whole.
+
+## Validation
+The `express-validator` is used for data input validation. Validation routines are put in express' middleware.
+
+## BDD Approach and Testing
+Mocha and Chai are used for unit and integration testing. We decided to use Chai's assertion style `should`. The chain-capable BDD style provides an expressive language & readable format. Faker is used to produce seed data.
+We heavily believe in unit and integration testing to produce reliable code. Mocha and Chai idealy support our BDD 
+approach of: 
+
+1. Write test
+2. Run the test (it should fail)
+3. Write code
+4. Run the test (it should pass)
+
+_**Hint**: Michael Herman wrote an interesting article about testing in Node and Express. You can find it in his 
+blog (http://mherman.org/blog/2016/09/12/testing-node-and-express/#.Wu3LPtNuajQ)._
+
+Use of several development and testing databases (besides production) is enabled through the environment 
+variable `NODE_ENV`.
 
 # The Frontend / The Client
 
