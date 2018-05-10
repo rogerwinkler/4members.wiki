@@ -9,5 +9,6 @@ Error Code | Message | Description
 1004 | Access code of name `xxxx` already exists | Column `name` of table `roles` must be unique
 1005 | Access code of id `xxxx` already exists | Column `id` of table `roles` must be unique
 1006 | Role of id `xxxx` not found | Role record to be updated does not exist
+1007 | No such property `xxxx` | Query object contains an illegal property
 2000 | *PostgreSQL's error message* | Underlying PostgreSQL error
 
