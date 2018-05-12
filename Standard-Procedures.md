@@ -58,8 +58,11 @@ Adjust and enter columns as required:
     bash ct_db_4members.sh
     ```
 
-    Or run the `master.sql` script to re-create all objects of the database 
-    or just run `ct_tablename.sql` to create table `tablename` via `psql`.
+    Or run the `master.sql` script via `psql` to (re-)create all objects of the database. 
+    Or just run `ct_tablename.sql` to create table `tablename` via `psql`.
+
+    _**Note**: Be careful, this script drops the whole database and recreates it.
+    All data in the database is lost. DO NOT APPLY IN A PRODUCTION ENVIRONMENT!_
 
 5. In *pgAdmin* you can check if your table has been created successfully and
 correctly. You find your table in the following path:
