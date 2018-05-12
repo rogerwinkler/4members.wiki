@@ -7,7 +7,7 @@ we'd appreciate it._
 
 #### Quick Links
 - [Implementing Data Access Methods for New Tables](#implementing-data-access-methods-for-new-tables)
-- [The Structure of the HTTP Response](#the-structure-of-the-http-response)
+- [Structure of the Standard HTTP Response](#structure-of-the-standard-http-response)
 - [Integration Testing of Data Access Mehtods](#integration-testing-of-data-access-mehtods)
 - [Populating Tables with Seed Data](#populating-tables-with-seed-data)
 - [Use of Debugging Utility debug](#use-of-debugging-utility-debug)
@@ -172,7 +172,7 @@ table `roles`:
     ```
 
 
-## The Structure of the HTTP Response
+## Structure of the Standard HTTP Response
 The API endpoints will allways return data in the following structure, if not mentioned
 otherwise. 
 
