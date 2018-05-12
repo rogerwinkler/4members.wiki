@@ -64,33 +64,110 @@ Adjust and enter columns as required:
     _**Note**: Be careful, this script drops the whole database and recreates it.
     All data in the database is lost. **DO NOT APPLY IN A PRODUCTION ENVIRONMENT!**_
 
-5. In *pgAdmin* you can check if your table has been created successfully and
-correctly. You find your table in the following path:
+5. In *pgAdmin* you can check if your table has been successfully created. You find your 
+table following pgAdmin's tree structure:
 
     ```
     /PostgreSQL/Databases/4members/Schemas/public/Tables
     ```
 
-7. Create table access methods. Start by creating a `TableNameHelpers.js` file in directory `server/src/db`.
-In this helper file implement standard methods like these:
+7. Create table access methods. Start by creating a `TableNameHelpers.js` file in directory `server/src/db`,
+and implement the standard CRUD methods for the API based on the folloowing mapping:
+
+HTTP Method and Endpoint          | Javascript Method implemented in `TableNameHelpers.js`
+--------------------------------- | -----------------------------------------------------
+GET /api/version/tablename        | getAll() {...}
+GET /api/version/tablename/:id    | get(id) {...}
+POST /api/version/tablename       | insert(id, ..., active) {...}
+PUT /api/version/tablename/:id    | update(id, ..., active) {...} 
+DELETE /api/version/tablename     | deleteAll() {...}
+DELETE /api/version/tablename/:id | delete(id) {...}
+
+_**Note**: Although `DeleteAll()` is usually not a method used by the client, it comes in
+handy when setting up integration and unit tests._
+
+8. Extend `TableNameHelpers.js` with all the specific methods used to satisfy the
+business requirements. Here are some examples just to mention a few:
 
     ```
-    findById(id)                  // returns the record of the given id 
-    findByColumn(columnValue)     // returns records of the given value in the 
-                                  // respective column
-    insert(id, ..., active)       // inserts a new record, id is created if not
-                                  // provided, unless active is set to false it 
-                                  // is set to true 
-    update(id, ..., active)       // updates the record of the given id, if active
-                                  // is not set to false, it will be set to true
-    updateColumn(id, columnValue) // updates a column of a record by the given value
-    delete(id)                    // deletes the record of the given id
-    activate(id)                  // sets active to true of the record of the given id
-    inactivate(id)                // sets active to false of the record of the given id
+    findByName(name)                // returns records with the given name in the 
+                                    // respective column (search requirement)
+
+    findTransactionPostings(taId)   // returns all postings of transaction taId
     ```
 
-There you go. There are your data access helper functions for the new table. If
-you like you can go on and create seed data and load funtions to populate the new table.
+    _**Note**: Take care of handling omitted parameters and possible defaults, as well as
+    plausibility checks._
+
+    Allways return the follwoing return object:
+
+    ```
+    {
+        status : "success",
+        data   : [{obj1, ...}]
+    }
+    ```
+
+    or
+
+    ```
+    {
+        status : "error",
+        code:  : "error code..."
+        message: "error message..."
+        detail : "error detail..."
+    }
+    ```
+
+    _**Note**: `code` and `detail` may be omitted, if not applicable. But `status` and `message` must
+    be provided._
+
+    _**Note**: In case of `success` returning a single object, data returns an array with a single
+    object at position 1._
+
+9. Create file `TableNameController.js` for your new table in directory `server/src/controllers`, 
+and implement the controller methods called by the router. Here's a sample to handle http
+request `GET /:id` for table `roles`:
+    
+    ```
+    async get (req, res) {
+        debugGet('INPUT: req.params=%o, req.body=%o, req.query=%o', req.params, req.body, req.query)
+        var retObj = {}
+        const result = await RolesHelpers.get(req.params.id)
+        if (result.status==='error') {
+            res.status(404).send(result)
+            debugGet('RETURNS: error=%o', result)
+        } else {
+            res.status(200).send(result)
+            debugGet('RETURNS: %o', result)
+        }
+    },
+    ```
+
+    _**Note**: Also, check out the standard procedure for debug statements on this page._
+
+10. Create file `TableNamePolicy.js` in directory `server/src/policies` if applicable, and
+add it to the `routes.js` file in the next step.
+
+11. Add the corresponding routes to file `server/routes.js`. Here are some examples of
+table `roles`:
+
+    ```
+    ...
+    app.get('/api/v0.01/roles',
+        RolesController.getAll)
+
+    app.get('/api/v0.01/roles/:id',
+        RolesController.get)
+
+    app.post('/api/v0.01/roles',
+        RolesController.insert)
+    ...
+    ```
+
+There you go. There are your data access helper functions for the new table with the api 
+endpoints added in the `routes.js`. Now you can create seed data and load funtions to 
+populate the new table.
 
 
 ## Populating Tables with Seed Data

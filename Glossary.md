@@ -6,6 +6,7 @@ Acronym | Description
 API     | Application Programmable Interface
 BDD     | Behaviour-Driven Development
 CORS    | Cross-Origin Resource Sharing
+CRUD	| Create-Read-Update-Delete
 CSS     | Cascading Style Sheet
 DDL     | Data Definition Language
 Dsc     | Description
