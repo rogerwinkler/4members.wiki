@@ -186,12 +186,12 @@ as follows:
     }
     ```
 
-    _**Note**: Also a single object will be returned in an array, an array of a single
-    object ([obj]).
+_**Note**: Also a single object will be returned in an array, an array of a single
+object ([obj])._
 
-    In case of an error at least additional property `message` is returned that contains
-    the error message. Properties `code` and `detail` may provide an error code and
-    detailed information about the error, but are only supported, where appropriate:
+In case of an error at least additional property `message` is returned that contains
+the error message. Properties `code` and `detail` may provide an error code and
+detailed information about the error, but are only supported, where appropriate:
 
     ```
     {
