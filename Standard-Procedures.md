@@ -11,12 +11,13 @@ we'd appreciate it._
 - [Regression Testing of Data Access Methods](#regression-testing-of-data-access-methods)
 
 
-## Implementing Data Access Methods of New Tables
+## Implementing Data Access Methods for New Tables
 1. Go to directory `4members/db/` and create a file according to the following naming convention `ct_tablename.sql`, where `ct_` is short for `create`.
 
 2. Fill `ct_tablename.sql` according to the following template. Most tables will have an `id` as primary
-key and a column `active` to indicate if a record is active or has been *deleted*, but adjust and enter
-columns as required:
+key. Column `active` indicates if a record is active or inactive. Remember, often records can not
+be deleted because there are referential constraints. In this case records are just inactivated.
+Adjust and enter columns as required:
 
     ```
     drop table tablename cascade;
@@ -29,8 +30,8 @@ columns as required:
     };
     grant select, insert, update on table tablename to public;
     ```
-3. Include the newly created script `ct_tablename.sql` to the master script `master.sql`. 
-Be careful to respect dependencies. For instance if your script references foreign keys,
+3. Include the newly created script `ct_tablename.sql` into the master script `master.sql`. 
+**Respect dependencies**: For instance if your script references foreign keys,
 put it after the script that creates the referenced table:
 
     ```
