@@ -8,7 +8,7 @@ we'd appreciate it._
 #### Quick Links
 - [Implementing Data Access Methods for New Tables](#implementing-data-access-methods-for-new-tables)
 - [The Structure of the HTTP Response](#the-structure-of-the-http-response)
-- [Integration Testing of Data Access Mehtods](#Integration-Testing-of-Data-Access-Mehtods)
+- [Integration Testing of Data Access Mehtods](#integration-testing-of-data-access-mehtods)
 - []()
 - []()
 - []()
