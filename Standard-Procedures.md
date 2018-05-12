@@ -37,8 +37,9 @@ Adjust and enter columns as required:
 
 
 3. Include the newly created script `ct_tablename.sql` into the master script `master.sql`. 
-**Respect dependencies**: For instance if your script references foreign keys,
-put it after the script that creates the referenced table:
+
+    _**Note**: Respect dependencies. Put scripts that reference foreign keys,
+    after scripts that create the referenced objects._
 
     ```
     /* This master sql script file is used to create all 4members database 
