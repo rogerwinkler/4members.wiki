@@ -6,7 +6,14 @@ we'd appreciate it._
 
 
 #### Quick Links
-- [Implementing Data Access Methods of New Tables](#implementing-data-access-methods-of-new-tables)
+- [Implementing Data Access Methods for New Tables](#implementing-data-access-methods-for-new-tables)
+- [The Structure of the HTTP Response](the-structure-of-the-http-response)
+- [Integration Testing of Data Access Mehtods](Integration-Testing-of-Data-Access-Mehtods)
+- []()
+- []()
+- []()
+- []()
+- []()
 - [Populating Tables with Seed Data](#populating-tables-with-seed-data)
 - [Regression Testing of Data Access Methods](#regression-testing-of-data-access-methods)
 
@@ -167,9 +174,6 @@ table `roles`:
     ...
     ```
 
-Now it's time to create the integration and unit tests for your newly created helper
-methods.
-
 
 ## The Structure of the HTTP Response
 The API endpoints will allways return data in the following structure, if not mentioned
@@ -204,8 +208,11 @@ detailed information about the error, but are only supported, where appropriate:
 }
 ```
 
+Now it's time to create the integration and unit tests for your newly created helper
+methods.
 
-## Integration Tests for Data Access Mehtods
+
+## Integration Testing of Data Access Mehtods
 
 Tests are implemented using [mocha](https://mochajs.org/) and [chai](http://www.chaijs.com/). The
 BDD approach is implemented using the should assert style of chai.
@@ -440,6 +447,13 @@ DEBUG="4members*" npm test
 ```    
 
 
-## Use of a Test Database
+## Set Up Testing with a Test Database
 In order to test the application, we strongly encourage the use of a test database.
 The following steps will guide you in the process of setting up a test database.
+
+
+
+## Authentication
+Every access to the API needs authentication.
+
+
