@@ -249,7 +249,7 @@ tests for the http endpoints. Here's an example of `test_roles.js` for http requ
     DEBUG="4members*" npm test
     ```
 
-    _**Note**: However this will mess up your test output._
+    _**Note**: However, this will mess up your test output._
 
     The test procedures will output something like this:
 
@@ -297,139 +297,69 @@ Here's an example for table `roles`:
     ]
     ````
 
-    _**NOTE**: If `id` is not provided, 4member's API will automatically create a unique `id`
+    _**Note**: If `id` is not provided, 4member's API will automatically create a unique `id`
     for each record. If `active` is not provided, `active` defaults to `true`!_
 
-2. Create a `loadTable()` function in file `server/seed/index.js`. See an example of
-load function `loadRoles()`:
+    _**Note**: We recommend using [faker](https://github.com/marak/Faker.js/) to generate 
+    (fake) seed data where appropriate._
+
+2. Create file `seed_TableName.js` in folder `seed` and create a method `loadTableName()`. Here's
+an example of `seed_roles.js`:
 
     ```
-    ////////////////////////////////////////////////////////////////////
-    // async function loadRoles () {}
-    ////////////////////////////////////////////////////////////////////
     const roles = require('./roles.json')
     const RolesHelpers = require('../src/db/RolesHelpers')
-    
-    async function loadRoles () {
+    const debugLoadRoles = require('debug')('4members.seed_roles.loadRoles')
+
+    module.exports = {
+      async loadRoles() {
+        debugLoadRoles('INPUT: (none)')
+        await RolesHelpers.deleteAll()
         for (var i=0; i<roles.length; i++) {
-            try {
-                const res = await RolesHelpers.insert(null, roles[i].name, roles[i].dsc, true)
-                if (res.error) {
-                    console.log('Error ' + res.error.code + ': ' + res.error.msg + '.')
-                } else {
-                    console.log('Success: Role "' + roles[i].name + '" inserted.')
-                }
-            } catch(e) {
-                console.log(e.stack)
+          try {
+            const res = await RolesHelpers.insert(roles[i].id, roles[i].name, roles[i].dsc, roles[i].active)
+            if (res.error) {
+              debugLoadRoles('RETURNS: %o', res.error)
+            } else {
+              debugLoadRoles('RETURNS: "success"')
             }
+          } catch(e) {
+            console.log(e.stack)
+          }
         }
+      }
     }
     ```
 
-3. Call your `loadTable()` function in the main routine of `server/seed/index.js`. Here's
-again an example with `loadRoles()`:
+    _**Note**: Use of debug statements will be explained below._
+
+    _**Note**: `deleteAll()` helper method is used to clear off table `roles`. Helper
+    method `insert()` is used to populate the table._
+
+    _**Note**: Method `loadRoles()` will be called in `beforeEach()` hook of the integration
+    tests._
+
+3. Add your `loadTableName()` method to file `server/seed/index.js`. Here's an example of
+`loadRoles()`:
 
     ```
-    ////////////////////////////////////////////////////////////////////
-    // MAIN FUNCTION RUNNING ALL OF THE LOADING FUNCTIONS ABOVE....
-    ////////////////////////////////////////////////////////////////////
     (async () => {
-        await loadAcessCodes()
-        await loadRoles()
+        const seed_roles = require('./seed_roles')
+        await seed_roles.loadRoles()
     })().catch(e => console.error(e.stack))
     ```
 
-4. Call `npm run seed` from the `server` directory to populate your tables.
-
-
-## Regression Testing of Data Access Methods
-
-1. Create a json file `tablename.json` in directory `server/test`. Here is the example
-of `roles.json`:
+4. Call `npm run seed` from the `server` directory to populate your tables:
 
     ```
-    [
-        {
-            "name": "testadmin",
-            "dsc" : "test description of testadmin"
-        },
-        {
-            "name": "testsuperuser",
-            "dsc" : "test description of testsuperuser"
-        },
-        {
-            "name": "testuser",
-            "dsc" : "test description of testuser"
-        }
-    ]
+    npm run seed
     ```
 
-    _**NOTE**: columns "id" and "active" are not provided. The IDs will be set to 
-    the next available IDs. "active" will be set to true._
+## Use of Debugging Utility debug
+Debugging utility [debug](https://github.com/visionmedia/debug) is used to provide
+in-depth information of app *4members*.
 
-2. Create a file `testTablenameHelpers.js` in directory `server/test`. This file
-includes the file `TablenameHelpers.js` containing the data access methods and 
-the json file with the test data sets `tablename.json`. Here are the entries for
-table roles in file `testRolesHelpers.js`:
 
-    ```
-    const RolesHelpers = require('../src/db/RolesHelpers')
-    const roles = require('./roles.json')
-    ```
-
-2. Define a array variable `testIDs` to keep track of the generated test records:
-
-    ```
-    var testIDs = []
-    ```
-
-3. Write the helper functions required to test the data access methods. Here's an
-example from `testRolesHelpers.js`. Note the naming conventions and the decoration
-added to create a verbose log:
-
-    ```
-    // test findByName()
-    // fills testIDs[] 
-    async function test_findByName () {
-      console.log('. *** START *** findByName() test roles...')
-      testIDs =[]
-      for (var i=0; i<roles.length; i++) {
-        const rows = await RolesHelpers.findByName(roles[i].name)
-        if (rows.length>0) { 
-          console.log('.. role found: id=' + rows[0].id + ', name="' + rows[0].name + '"')
-          testIDs.push(rows[0].id)
-        } else {
-          console.log('.. role of name="' + roles[i].name + '" not found')
-        }
-      }
-      console.log('.. testIDs', testIDs)
-      console.log('. *** END **** findByName() test roles...')
-    }
-    ```
-
-4. Finally export method `test()` that can then be called from your test
-orchestration routine. Here again an example from `testRolesHelpers.js`:
-
-    ```
-    module.exports = {
-      async test () {
-        console.log('START TEST ***** RolesHelpers (roles) *****')
-        await test_findByName()
-        await test_delete()
-        await test_insert()
-        await test_findById()
-        await test_update()
-        await test_delete()
-        await test_insert()
-        await test_updateName()
-        await test_delete()
-        await test_insert()
-        await test_updateDsc()
-        await test_delete()
-        await test_insert()
-        await test_inactivate()
-        await test_activate()
-        console.log('END  TEST ***** RolesHelpers (roles) *****')   
-      } 
-    }
-    ```
+## Use of a Test Database
+In order to test the application, we strongly encourage the use of a test database.
+The following steps will guide you in the process of setting up a test database.
