@@ -52,7 +52,7 @@ the modules as a whole.
 The `express-validator` is used for data input validation. Validation routines are put in express' middleware.
 
 ## BDD Approach and Testing
-Mocha and Chai are used for unit and integration testing. We decided to use Chai's assertion style `should`. The chain-capable BDD style provides an expressive language & readable format. Faker is used to produce seed data.
+[Mocha](https://mochajs.org/) and [Chai](http://www.chaijs.com/) are used for unit and integration testing. We decided to use Chai's assertion style `should`. The chain-capable BDD style provides an expressive language & readable format. Faker is used to produce seed data.
 We heavily believe in unit and integration testing to produce reliable code. Mocha and Chai idealy support our BDD 
 approach of: 
 

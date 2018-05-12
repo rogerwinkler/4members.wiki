@@ -10,5 +10,6 @@ Error Code | Message | Description
 1005 | Access code of id `xxxx` already exists | Column `id` of table `roles` must be unique
 1006 | Role of id `xxxx` not found | Role record to be updated does not exist
 1007 | No such property `xxxx` | Query object contains an illegal property
+1008 | Role not found | Role of given id not found in table "roles"
 2000 | *PostgreSQL's error message* | Underlying PostgreSQL error
 
