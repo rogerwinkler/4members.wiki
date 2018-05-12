@@ -84,7 +84,7 @@ and implement the standard CRUD methods for the API based on the folloowing mapp
     DELETE /api/version/tablename/:id | delete(id) {...}
 
     _**Note**: Although `DeleteAll()` is usually not a method used by the client, it comes in
-    handy when setting up integration and unit tests._
+    handy when setting up integration and unit tests to clear off seed data._
 
 8. Extend `TableNameHelpers.js` with all the specific methods used to satisfy the
 business requirements. Here are some examples just to mention a few:
@@ -147,7 +147,8 @@ request `GET /:id` for table `roles`:
     _**Note**: Also, check out the standard procedure for debug statements on this page._
 
 10. Create file `TableNamePolicy.js` in directory `server/src/policies` if applicable, and
-add it to the `routes.js` file in the next step.
+add it to the `routes.js` file in the next step. Authentication is a good example to be
+handled there.
 
 11. Add the corresponding routes to file `server/routes.js`. Here are some examples of
 table `roles`:
@@ -155,6 +156,7 @@ table `roles`:
     ```
     ...
     app.get('/api/v0.01/roles',
+        SampleControllerPolicyToBeAddedHere(),
         RolesController.getAll)
 
     app.get('/api/v0.01/roles/:id',
