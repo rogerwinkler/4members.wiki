@@ -181,12 +181,12 @@ unsuccessful completion. In case of success a second property `data` is returned
 contains the requested data, mostly database records, arranged in an array of objects
 as follows:
 
-    ```
-    {
-        status : "success",
-        data   : [{obj1, ...}]
-    }
-    ```
+```
+{
+    status : "success",
+    data   : [{obj1, ...}]
+}
+```
 
 _**Note**: Also a single object will be returned in an array, an array of a single
 object ([obj])._
@@ -195,14 +195,15 @@ In case of an error at least additional property `message` is returned that cont
 the error message. Properties `code` and `detail` may provide an error code and
 detailed information about the error, but are only supported, where appropriate:
 
-    ```
-    {
-        status : "error",
-        code:  : "error code..."
-        message: "error message..."
-        detail : "error detail..."
-    }
-    ```
+```
+{
+    status : "error",
+    code:  : "error code..."
+    message: "error message..."
+    detail : "error detail..."
+}
+```
+
 
 ## Integration Tests for Data Access Mehtods
 
