@@ -74,8 +74,8 @@ table following pgAdmin's tree structure:
 7. Create table access methods. Start by creating a `TableNameHelpers.js` file in directory `server/src/db`,
 and implement the standard CRUD methods for the API based on the folloowing mapping:
 
-    HTTP Method and Endpoint          | Javascript Method implemented in `TableNameHelpers.js`
-    --------------------------------- | -----------------------------------------------------
+    HTTP Method and Endpoint          | Javascript Methods mapped in file `TableNameHelpers.js`
+    --------------------------------- | -------------------------------------------------------
     GET /api/version/tablename        | getAll() {...}
     GET /api/version/tablename/:id    | get(id) {...}
     POST /api/version/tablename       | insert(id, ..., active) {...}
