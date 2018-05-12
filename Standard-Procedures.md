@@ -167,15 +167,112 @@ table `roles`:
     ...
     ```
 
-There you go. There are your data access helper functions for the new table with the api 
-endpoints added in the `routes.js`. Now you can create seed data and load funtions to 
-populate the new table.
+Now it's time to create the integration and unit tests for your newly created helper
+methos.
 
+
+## Integration Tests for Data Access Mehtods
+
+Tests are implemented using [mocha](https://mochajs.org/) and [chai](http://www.chaijs.com/). The
+BDD approach is implemented using the should assert style of chai.
+
+1. Go to directory `server/test/integration` and create file `test_TableName.js` and implement the
+tests for the http endpoints. Here's an example of `test_roles.js` for http request `GET /api/v0.01/roles`:
+
+    ```
+    process.env.NODE_ENV = 'test'
+
+    const seed_roles = require('../../seed/seed_roles')
+    const chai = require('chai');
+    const should = chai.should();
+    const chaiHttp = require('chai-http');
+    chai.use(chaiHttp);
+    const server = require('../../src/app');
+
+    describe('routes : /api/v0.01/roles', function() {
+
+      beforeEach( async function() {
+        await seed_roles.loadRoles();
+        // done();
+      });
+
+      afterEach(function(done) {
+        done();
+      });
+
+      describe('GET /api/v0.01/roles', () => {
+        it('should respond with all roles', (done) => {
+          chai.request(server)
+          .get('/api/v0.01/roles')
+          .end((err, res) => {
+            // there should be no errors
+            should.not.exist(err);
+            // there should be a 200 status code
+            res.status.should.equal(200);
+            // the response should be JSON
+            res.type.should.equal('application/json');
+            // the JSON response body should have a
+            // key-value pair of {"status": "success"}
+            res.body.status.should.eql('success');
+            // the JSON response body should have a
+            // key-value pair of {"data": [3 role objects]}
+            res.body.data.length.should.eql(3);
+            // the first object in the data array should
+            // have the right keys
+            res.body.data[0].should.include.keys(
+              'id', 'name', 'dsc', 'active'
+            );
+            done();
+          });
+        });
+      });
+    });
+    ```
+
+    _**Note**: `process.env.NODE_ENV = 'test'` is inserted on top to suppress that the
+    the test output is messed up with log statements._
+
+    _**Note**: The server (app) is exported in `app.js` with `module.exports = app.listen(config.port)` 
+    so that tests may run properly, or you'll get an error message._
+
+    _**Note**: Seed methods, explained below, are used to clear and populate the database for testing._
+
+2. Run the Tests from the `server` directory:
+
+    ```
+    npm test
+    ```
+
+    or with debugging activated (see use of debug statemens below):
+
+    ```
+    DEBUG="4members*" npm test
+    ```
+
+    _**Note**: However this will mess up your test output._
+
+    The test procedures will output something like this:
+
+    ```
+    Server started on port 8081
+
+
+      routes : /api/v0.01/roles
+        GET /api/v0.01/roles
+          ✓ should respond with all roles
+        GET /api/v0.01/roles/:id
+          ✓ should respond with a single role
+          ✓ should throw an error if the role id is null
+          ✓ should throw an error if the role is not found
+
+
+      4 passing (149ms)
+    ```
 
 ## Populating Tables with Seed Data
 1. In the `server/seed` directory create a file `tablename.json`. In this
 json file create an array of table rows (objects) to populate your table.
-Here's an example of table `roles`:
+Here's an example for table `roles`:
 
     ```
     [
@@ -201,11 +298,7 @@ Here's an example of table `roles`:
     ````
 
     _**NOTE**: If `id` is not provided, 4member's API will automatically create a unique `id`
-    for each record. If `active` is not provided, `active` will automatically be set to `true`!_
-
-    _**NOTE**: No matter to what `active` is set, unless it is set to `false`, it will be set to `true`.
-    Thus if `active` is `null` or `undefined` it will automatically be set to `true`, which is handy but
-    uncommon!_
+    for each record. If `active` is not provided, `active` defaults to `true`!_
 
 2. Create a `loadTable()` function in file `server/seed/index.js`. See an example of
 load function `loadRoles()`:
