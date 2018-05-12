@@ -1,5 +1,6 @@
-Standard procedures give a quick overview of common and repetitive tasks. _(Remark: May be somebody
-will write generators for some of them)._
+Standard procedures give a quick overview of common and repetitive tasks. _**Note**: For some
+of the tasks there are generators and tools (like `knex` and `faker` for example). If they
+can actually make our lives easier, just go ahead and drop us a line, we'd appreciate it._
 
 #### Quick Links
 - [Implementing Data Access Methods of New Tables](#implementing-data-access-methods-of-new-tables)
