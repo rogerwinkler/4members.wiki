@@ -393,20 +393,20 @@ Debugging utility [debug](https://github.com/visionmedia/debug) is used to provi
 in-depth information of app *4members*.
 
 With `debug` an environment variable `DEBUG` is used to define the scope of debugging,
-if set up accordingly. With the follwoing approach we are able to use this 
-feature to limit debugging to the whole *4members* app, to a specific module of the
-app or to a specific method of a module of the app.
+if set up accordingly. With the follwoing approach debugging is applied to the whole 
+*4members* app, to a specific module of the app or to a specific method of a module.
 
-All debug statements start with the identifier `"4members"`. Thus, if we set environment
-variable `DEBUG="4members*"`, we'll get all the debug statements of the whole app.
+All debug statements start with the identifier `"4members"`. Thus, if environment
+variable is set `DEBUG="4members*"`, all the debug statements of the whole app will be
+output.
 
 Debug statements of a specific module start with the identifier `"4members.specificModule"`.
-Thus, if environment variable `DEBUG="4members.specificModule*"`, we'll get all debug
-statements of this spefic module.
+Thus, if environment variable is set to `DEBUG="4members.specificModule*"`, all debug
+statements of this spefic module are output.
 
 Debug statements of a specific method start with the identifier `"4members.specificModule.specificMethod"`.
-Thus, if environment variable `DEBUG="4members.specificModule.specificMethod*"`, we'll get
-only debug statements of this specific method.
+Thus, if environment variable is set to `DEBUG="4members.specificModule.specificMethod*"`,
+only debug statements of this specific method are output.
 
 Here's an example of the definition of debugging "functions" (`const`) of module `RoleHelpers`: 
 
