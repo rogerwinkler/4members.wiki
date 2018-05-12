@@ -46,7 +46,7 @@ Adjust and enter columns as required:
     objects in dependable order */
     \i ct_access_codes.sql
     \i ct_roles.sql
-    \i ct_roles_access_codes.sql
+    \i ct_roles_access_codes.sql      /* references roles and access codes */
     \i ct_users.sql
     \i ct_users_roles.sql
     \i ct_tablename.sql
