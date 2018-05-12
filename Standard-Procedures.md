@@ -173,13 +173,11 @@ methods.
 
 ## The Structure of the HTTP Response
 The API endpoints will allways return data in the following structure, if not mentioned
-otherwise.
-
-    The body of the response will return an object with property `status` which is either 
-    `"success"` to indicate successful completion of the request or `"error"` to indicate
-    unsuccessful completion. In case of success a second property `data` is returned, that
-    contains the requested data, mostly database records, arranged in an array of objects
-    as follows:
+otherwise. The body of the response will return an object with property `status` which is either 
+`"success"` to indicate successful completion of the request or `"error"` to indicate
+unsuccessful completion. In case of success a second property `data` is returned, that
+contains the requested data, mostly database records, arranged in an array of objects
+as follows:
 
     ```
     {
