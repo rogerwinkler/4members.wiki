@@ -173,7 +173,9 @@ methods.
 
 ## The Structure of the HTTP Response
 The API endpoints will allways return data in the following structure, if not mentioned
-otherwise. The body of the response will return an object with property `status` which is either 
+otherwise. 
+
+The body of the response will return an object with property `status` which is either 
 `"success"` to indicate successful completion of the request or `"error"` to indicate
 unsuccessful completion. In case of success a second property `data` is returned, that
 contains the requested data, mostly database records, arranged in an array of objects
@@ -389,6 +391,52 @@ an example of `seed_roles.js`:
 ## Use of Debugging Utility debug
 Debugging utility [debug](https://github.com/visionmedia/debug) is used to provide
 in-depth information of app *4members*.
+
+With `debug` an environment variable `DEBUG` is used to define the scope of debugging,
+if set up accordingly. With the follwoing approach we are able to use this 
+feature to limit debugging to the whole *4members* app, to a specific module of the
+app or to a specific method of a module of the app.
+
+All debug statements start with the identifier `"4members"`. Thus, if we set environment
+variable `DEBUG="4members*"`, we'll get all the debug statements of the whole app.
+
+Debug statements of a specific module start with the identifier `"4members.specificModule"`.
+Thus, if environment variable `DEBUG="4members.specificModule*"`, we'll get all debug
+statements of this spefic module.
+
+Debug statements of a specific method start with the identifier `"4members.specificModule.specificMethod"`.
+Thus, if environment variable `DEBUG="4members.specificModule.specificMethod*"`, we'll get
+only debug statements of this specific method.
+
+Here's an example of the definition of debugging "functions" (`const`) of module `RoleHelpers`: 
+
+    ```
+    const debug = require('debug')('4members.RolesHelpers')
+    const debugGet = require('debug')('4members.RolesHelpers.get')
+    ```
+
+Function `debug()` is then used in the context of the module `RoleHelpers` and
+function `debugGet()` is used in the context of function `get()` of this module.
+For example:
+
+    ```
+    async get (id) {
+        debugGet('INPUT: id=%d', id)
+        ....
+    }
+    ```
+
+To apply the scope of debugging to a specific method, start the server with:
+
+    ```
+    DEBUG="4members.specificModule.specificMethod*" npm start
+    ```
+
+To apply the scope of debugging to the whole app *4members* in test runs:
+
+    ```
+    DEBUG="4members*" npm test
+    ```    
 
 
 ## Use of a Test Database
