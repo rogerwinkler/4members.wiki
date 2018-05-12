@@ -32,8 +32,8 @@ Adjust and enter columns as required:
     ```
 
     _**Note**: We've avoided columns `created_at` and `updated_at` on purpose. After over 30 years
-    of experience with relational database application, we've rarely found a business case where
-    they were needed. Most of the time they just ended up consuming resources of the database system._
+    of experience with relational database applications, we've rarely found a business case where
+    they were actually needed. Most of the time they just ended up consuming database resources._
 
 
 3. Include the newly created script `ct_tablename.sql` into the master script `master.sql`. 
