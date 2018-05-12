@@ -410,33 +410,33 @@ only debug statements of this specific method are output.
 
 Here's an example of the definition of debugging "functions" (`const`) of module `RoleHelpers`: 
 
-    ```
-    const debug = require('debug')('4members.RolesHelpers')
-    const debugGet = require('debug')('4members.RolesHelpers.get')
-    ```
+```
+const debug = require('debug')('4members.RolesHelpers')
+const debugGet = require('debug')('4members.RolesHelpers.get')
+```
 
 Function `debug()` is then used in the context of the module `RoleHelpers` and
 function `debugGet()` is used in the context of function `get()` of this module.
 For example:
 
-    ```
-    async get (id) {
-        debugGet('INPUT: id=%d', id)
-        ....
-    }
-    ```
+```
+async get (id) {
+    debugGet('INPUT: id=%d', id)
+    ....
+}
+```
 
 To apply the scope of debugging to a specific method, start the server with:
 
-    ```
-    DEBUG="4members.specificModule.specificMethod*" npm start
-    ```
+```
+DEBUG="4members.specificModule.specificMethod*" npm start
+```
 
 To apply the scope of debugging to the whole app *4members* in test runs:
 
-    ```
-    DEBUG="4members*" npm test
-    ```    
+```
+DEBUG="4members*" npm test
+```    
 
 
 ## Use of a Test Database
