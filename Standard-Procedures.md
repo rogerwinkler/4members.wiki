@@ -9,13 +9,10 @@ we'd appreciate it._
 - [Implementing Data Access Methods for New Tables](#implementing-data-access-methods-for-new-tables)
 - [The Structure of the HTTP Response](#the-structure-of-the-http-response)
 - [Integration Testing of Data Access Mehtods](#integration-testing-of-data-access-mehtods)
-- []()
-- []()
-- []()
-- []()
-- []()
 - [Populating Tables with Seed Data](#populating-tables-with-seed-data)
-- [Regression Testing of Data Access Methods](#regression-testing-of-data-access-methods)
+- [Use of Debugging Utility debug](#use-of-debugging-utility-debug)
+- [Set Up Testing with a Test Database](#set-up-testing-with-a-test-database)
+- [Authentication](#authentication)
 
 
 ## Implementing Data Access Methods for New Tables
