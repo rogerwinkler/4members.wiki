@@ -171,6 +171,39 @@ Now it's time to create the integration and unit tests for your newly created he
 methods.
 
 
+## The Structure of the HTTP Response
+The API endpoints will allways return data in the following structure, if not mentioned
+otherwise.
+
+    The body of the response will return an object with property `status` which is either 
+    `"success"` to indicate successful completion of the request or `"error"` to indicate
+    unsuccessful completion. In case of success a second property `data` is returned, that
+    contains the requested data, mostly database records, arranged in an array of objects
+    as follows:
+
+    ```
+    {
+        status : "success",
+        data   : [{obj1, ...}]
+    }
+    ```
+
+    _**Note**: Also a single object will be returned in an array, an array of a single
+    object ([obj]).
+
+    In case of an error at least additional property `message` is returned that contains
+    the error message. Properties `code` and `detail` may provide an error code and
+    detailed information about the error, but are only supported, where appropriate:
+
+    ```
+    {
+        status : "error",
+        code:  : "error code..."
+        message: "error message..."
+        detail : "error detail..."
+    }
+    ```
+
 ## Integration Tests for Data Access Mehtods
 
 Tests are implemented using [mocha](https://mochajs.org/) and [chai](http://www.chaijs.com/). The
