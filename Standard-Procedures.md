@@ -74,17 +74,17 @@ table following pgAdmin's tree structure:
 7. Create table access methods. Start by creating a `TableNameHelpers.js` file in directory `server/src/db`,
 and implement the standard CRUD methods for the API based on the folloowing mapping:
 
-HTTP Method and Endpoint          | Javascript Method implemented in `TableNameHelpers.js`
---------------------------------- | -----------------------------------------------------
-GET /api/version/tablename        | getAll() {...}
-GET /api/version/tablename/:id    | get(id) {...}
-POST /api/version/tablename       | insert(id, ..., active) {...}
-PUT /api/version/tablename/:id    | update(id, ..., active) {...} 
-DELETE /api/version/tablename     | deleteAll() {...}
-DELETE /api/version/tablename/:id | delete(id) {...}
+    HTTP Method and Endpoint          | Javascript Method implemented in `TableNameHelpers.js`
+    --------------------------------- | -----------------------------------------------------
+    GET /api/version/tablename        | getAll() {...}
+    GET /api/version/tablename/:id    | get(id) {...}
+    POST /api/version/tablename       | insert(id, ..., active) {...}
+    PUT /api/version/tablename/:id    | update(id, ..., active) {...} 
+    DELETE /api/version/tablename     | deleteAll() {...}
+    DELETE /api/version/tablename/:id | delete(id) {...}
 
-_**Note**: Although `DeleteAll()` is usually not a method used by the client, it comes in
-handy when setting up integration and unit tests._
+    _**Note**: Although `DeleteAll()` is usually not a method used by the client, it comes in
+    handy when setting up integration and unit tests._
 
 8. Extend `TableNameHelpers.js` with all the specific methods used to satisfy the
 business requirements. Here are some examples just to mention a few:
