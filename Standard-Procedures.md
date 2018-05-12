@@ -168,7 +168,7 @@ table `roles`:
     ```
 
 Now it's time to create the integration and unit tests for your newly created helper
-methos.
+methods.
 
 
 ## Integration Tests for Data Access Mehtods
@@ -235,7 +235,7 @@ tests for the http endpoints. Here's an example of `test_roles.js` for http requ
     _**Note**: The server (app) is exported in `app.js` with `module.exports = app.listen(config.port)` 
     so that tests may run properly, or you'll get an error message._
 
-    _**Note**: Seed methods, explained below, are used to clear and populate the database for testing._
+    _**Note**: Seed methods in `beforeEach()`, explained below, are used to clear and populate the database for testing._
 
 2. Run the Tests from the `server` directory:
 
