@@ -16,6 +16,28 @@ we'd appreciate it._
 
 
 ## Implementing Data Access Methods for New Tables
+If you don't need all the details, these are the steps in short:
+
+- Create file `ct_xxxxxxx.sql` in folder `server/db` where xxxxxxxx equals the table's name.
+- Add the `drop table / create table` statements for that table.
+- Include the script in `master.sql`.
+- Run the shell script to recreate all db objects including the new table `bash ct_db_4members.sh`.
+- Create file `xxxxxxxHelpers.js` in `server/src/db` and implement the table access methods: 
+    - getAll()
+    - get(id)
+    - insert(id, ..., active)
+    - update(id, ..., active)
+    - deleteAll() (_**NOTE**: just used for testing_)
+    - delete(id) 
+- Implement further methods, if there is a business need.
+- Create file `xxxxxxxxController.js` for your new table in directory `server/src/controllers`, 
+and implement the controller methods called by the router.
+- Create file `xxxxxxxxPolicy.js` in directory `server/src/policies` if applicable.
+- Add the corresponding routes to file `server/routes.js`.
+- Then add seed data and according load method.
+- Create integration tests.
+
+
 1. Go to directory `4members/db/` and create a file according to the following naming convention `ct_tablename.sql`, where `ct_` is short for `create`.
 
 2. Fill `ct_tablename.sql` according to the following template. Most tables will have an `id` as primary
