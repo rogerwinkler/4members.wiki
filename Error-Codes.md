@@ -17,4 +17,7 @@ Error Code | Message | Description
 1012 | No properties in http request PUT /:id | Http request body must contain at least one property
 1013 | Id missing in request parameter | Missing parameter "id" in http request DELETE /:id
 1014 | Method not allowed | Avoid unconciously deleting all objects
+1015 | Access code of id `xxxx` not found | Record of access code to be updated does not exist
+1016 | Access code not found | Access code of given id not found in table "access_codes"
+1017 | Access code of id `xxxx` not found | Record of access code to be deleted does not exist
 2000 | *PostgreSQL's error message* | Underlying PostgreSQL error
