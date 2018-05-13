@@ -88,7 +88,8 @@ and implement the standard CRUD methods for the API based on the folloowing mapp
     DELETE /api/version/tablename/:id | delete(id) {...}
 
     _**Note**: Although `DeleteAll()` is usually not a method used by the client, it comes in
-    handy when setting up integration and unit tests to clear off seed data._
+    handy when setting up integration and unit tests to clear off seed data. When called by the
+    client a http status of 405 (method not allowed) should be returned!_
 
 8. Extend `TableNameHelpers.js` with all the specific methods used to satisfy the
 business requirements. Here are some examples just to mention a few:
