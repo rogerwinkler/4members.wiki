@@ -37,6 +37,7 @@ and implement the controller methods called by the router.
 - Then add seed data and according load method.
 - Create integration tests.
 
+And here are the steps in more detail...
 
 1. Go to directory `4members/db/` and create a file according to the following naming convention `ct_tablename.sql`, where `ct_` is short for `create`.
 
