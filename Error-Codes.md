@@ -20,4 +20,10 @@ Error Code | Message | Description | Status
 1015 | Access code of id `xxxx` not found | Record of access code to be updated does not exist | active
 1016 | Access code not found | Access code of given id not found in table "access_codes" | active
 1017 | Access code of id `xxxx` not found | Record of access code to be deleted does not exist | active
+1018 | Username already in use | Username must be unique | active
+1019 | User object can not be inserted | A problem occured inserting the users record into the database | active
+1020 | Not a valid username | Username must consist of characters and numbers only, length from 2 to 30 | active
+1021 | Not a valid email address | Email address must have a format of some.one@some.domain | active
+1022 | Not a valid password | Password must consist of characters and numbers only, length from 8 to 60 | active
+1023 | Invalid registration information | Registration validation failed | active
 2000 | *PostgreSQL's error message* | Underlying PostgreSQL error | active
