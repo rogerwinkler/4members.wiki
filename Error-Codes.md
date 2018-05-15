@@ -26,4 +26,7 @@ Error Code | Message | Description | Status
 1021 | Not a valid email address | Email address must have a format of some.one@some.domain | active
 1022 | Not a valid password | Password must consist of characters and numbers only, length from 8 to 60 | active
 1023 | Invalid registration information | Registration validation failed | active
+1024 | User not found | User of given id not found in table "users" | active
+
+
 2000 | *PostgreSQL's error message* | Underlying PostgreSQL error | active
