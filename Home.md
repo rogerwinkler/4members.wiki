@@ -16,6 +16,6 @@ them to do.
 - [[Software Architecture (Manifesto)|Software Architecture]]
 - [[Functionality|Functionality]]
 - [[Standard Procedures|Standard Procedures]]
-- [[Check Lists|Check Lists]]
+- [[The 4members Cook Book|The 4members Cook Book]]
 - [[Error Codes|Error Codes]]
 - [[Glossary|Glossary]]

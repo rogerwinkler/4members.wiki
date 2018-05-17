@@ -8,7 +8,7 @@ Error Code | Message | Description | Status
 1003 | Required column `name` not specified | Column `name` of table `roles` must not be null | active
 1004 | Access code of name `xxxx` already exists | Column `name` of table `access_codes` must be unique | deprecated
 1005 | Access code of id `xxxx` already exists | Column `id` of table `roles` must be unique | deprecated
-1006 | Role of id `xxxx` not found | Record of role to be updated does not exist | active
+1006 | Role of id `xxxx` not found, id is not defined | Record of role to be updated does not exist | active
 1007 | No such property `xxxx` | Query object contains an illegal property | active
 1008 | Role not found | Role of given id not found in table "roles" | active
 1009 | Role of id `xxxx` not found | Record of role to be deleted does not exist | active
@@ -17,7 +17,7 @@ Error Code | Message | Description | Status
 1012 | No properties in http request PUT /:id | Http request body must contain at least one property | active
 1013 | Id missing in request parameter | Missing parameter "id" in http request DELETE /:id | active
 1014 | Method not allowed | Avoid unconciously deleting all objects | active
-1015 | Access code of id `xxxx` not found | Record of access code to be updated does not exist | active
+1015 | Access code of id `xxxx` not found, id is not defined | Record of access code to be updated does not exist | active
 1016 | Access code not found | Access code of given id not found in table "access_codes" | active
 1017 | Access code of id `xxxx` not found | Record of access code to be deleted does not exist | active
 1018 | Username already in use | Username must be unique | active
@@ -27,6 +27,10 @@ Error Code | Message | Description | Status
 1022 | Not a valid password | Password must consist of characters and numbers only, length from 8 to 60 | active
 1023 | Invalid registration information | Registration validation failed | active
 1024 | User not found | User of given id not found in table "users" | active
-
-
+1025 | User of id `xxxx` not found, id is not defined | Record of user to be updated does not exist | active
+1026 | No such user | User of specified username not found | active
+1027 | Login failed | Incorrect credentials, login failed | active
+1028 | Username and password required | Login failed, username and password must be present | active
+1029 | Invalid token | Must provide a valid token in the authorization header | active
+1030 | Token could not be verified | Token verification failed | active
 2000 | *PostgreSQL's error message* | Underlying PostgreSQL error | active
