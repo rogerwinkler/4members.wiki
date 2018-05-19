@@ -43,7 +43,13 @@ the server automatically whenever file changes are saved.
 
 Passwords are hashed and compared by use of the well known and largely accepted bcrypt library.
 
-Third-party authentication, for instance through a Facebook or Twitter account,  is based on Passport and jwt.
+Athentication is implemented using `jwtwebtoken`. The routes `.../users/register` and `.../users/login`, when
+successfully authenticated, return a bearer token that every consequent http request must provide in the authorization section of the header.
+
+Third-party authentication, for instance through a Facebook or Twitter account, is iplemented by the use of 
+Passport.
+
+
 
 ## Debuging
 Node module `debug` is used to toggle the debug output for different parts of the server modules as well as 
