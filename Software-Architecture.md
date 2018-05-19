@@ -43,9 +43,13 @@ the server automatically whenever file changes are saved.
 
 Passwords are hashed and compared by use of the well known and largely accepted bcrypt library.
 
-Athentication is implemented using `jwtwebtoken`. The routes `.../users/register` and `.../users/login`, when
-successfully authenticated, return a bearer token that every consequent http request must provide in the authorization section of the header.
+### Authentication
+Authentication is implemented using `jwtwebtoken`. The routes `.../users/register` and `.../users/login`, when
+successfully authenticated, return a bearer token that every consequent http request must provide in the authorization section of the header. When provided the token is verfied by an according express middleware
+(`AuthenticationHelpers.verifyToken()` which also puts the token into `req`, which can then be used to
+access the user's id and username.
 
+### Third Party Authentication
 Third-party authentication, for instance through a Facebook or Twitter account, is iplemented by the use of 
 Passport.
 
