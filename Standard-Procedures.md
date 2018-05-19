@@ -475,6 +475,26 @@ The following steps will guide you in the process of setting up a test database.
 
 
 ## Authentication
-Every access to the API needs authentication.
+Every access to the API needs authentication. When the user registers or logs in a token
+is returned. Every consequent api call must provide this bearer token (`Bearer <token>`) in the
+`authorization` header of the http request. It can be accessed through:
+
+```
+req.token
+```
+
+ The token is then verified by a corresponding express
+middleware. Here's an example of querying all users:
+
+
+```
+  app.get('/api/v0.01/users',
+    AuthenticationHelpers.verifyToken,
+    UsersController.getAll)
+```
+
+`AuthenticationHelpers.verifyToken()` verifies the token and puts it into `req`, so that it
+can be used by subsequent methods. An error message is sent back, if the token can not be
+verified.
 
 
