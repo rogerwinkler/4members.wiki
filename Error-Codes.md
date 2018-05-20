@@ -36,4 +36,7 @@ Error Code | Message | Description | Status
 1031 | Development shortcut not found | Development shortcut of given id not found in table "dev_shortcuts" | active
 1032 | Development shortcut of id `xxxx` not found | Development shortcut to be deleted does not exist | active
 1033 | Development shortcut of id `xxxx` not found, id is not defined | Development shortcut to be updated does not exist | active
+1034 | Country not found | Development shortcut of given id not found in table "dev_shortcuts" | active
+1035 | Country of id `xxxx` not found | Country to be deleted does not exist | active
+1036 | Country of id `xxxx` not found, id is not defined | Country to be updated does not exist | active
 2000 | *PostgreSQL's error message* | Underlying PostgreSQL error | active

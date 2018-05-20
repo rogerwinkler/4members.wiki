@@ -35,22 +35,25 @@ _**Note**: All replacements are case-sensitive!_
 	- `roles -> tables`
 	- `Roles -> Tables`
 	- `Role -> Table`
+	- `role -> table`
 
 5. Copy file `roles.json -> tables.json` in `server/seed` and adjust seed data
 
-6. Copy file `test_roles.js -> test_tables.js` in `server/test/integration`
+6. Copy `roles` lines in `server/seed/index.js` and rename according to new table's name
+
+7. Copy file `test_roles.js -> test_tables.js` in `server/test/integration`
 
 	- `roles -> tables`
 	- `Roles -> Tables`
 	- `Role -> Table`
 	- `role -> table`
 
-7. Copy `roles` section in `server/src/routes.js` (careful just replace in copied section not
+8. Copy `roles` section in `server/src/routes.js` (careful just replace in copied section not
 in the whole file)
 
 	- `roles`-> `tables`
 	- `RolesController`-> `TablesController`
 
-8. Copy `require` line in `server/src/routes.js` 
+9. Copy `require` line in `server/src/routes.js` 
 
 	- `RolesController`-> `TablesController`
