@@ -33,4 +33,7 @@ Error Code | Message | Description | Status
 1028 | Username and password required | Login failed, username and password must be present | active
 1029 | Invalid token | Must provide a valid token in the authorization header | active
 1030 | Token could not be verified | Token verification failed | active
+1031 | Development shortcut not found | Development shortcut of given id not found in table "dev_shortcuts" | active
+1032 | Development shortcut of id `xxxx` not found | Development shortcut to be deleted does not exist | active
+1033 | Development shortcut of id `xxxx` not found, id is not defined | Development shortcut to be updated does not exist | active
 2000 | *PostgreSQL's error message* | Underlying PostgreSQL error | active

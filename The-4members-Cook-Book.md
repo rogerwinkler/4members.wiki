@@ -16,28 +16,31 @@ _**Note**: All replacements are case-sensitive!_
 
 2. Copy file `RolesHelpers.js -> tableHelpers.js` in `server/src/db`
 	
-	- `RolesHelpers -> TableHelpers`
-	- `roles -> table`
+	- `RolesHelpers -> TablesHelpers`
+	- `roles -> tables`
+	- `role`-> `table`
 	- `Role -> Table`
 
 
 3. Copy file `RolesController.js -> NewTableNameController.js` in `server/src/controllers`
 
-	- `RolesHelpers -> TableHelpers`
-	- `RolesController -> TableController`
+	- `RolesHelpers -> TablesHelpers`
+	- `RolesController -> TablesController`
+	- `role`-> `table`
+	- `Role`-> `Table`
 
-4. Copy file `seed_roles.js -> seed_table.js` in `server/seed`
+4. Copy file `seed_roles.js -> seed_tables.js` in `server/seed`
 
-	- `RolesHelpers -> TableHelpers`
-	- `roles -> table`
+	- `RolesHelpers -> TablesHelpers`
+	- `roles -> tables`
 	- `Role -> Table`
-	- `Roles -> Table`
+	- `Roles -> Tables`
 
-5. Copy file `roles.json -> table.json` in `server/seed`
+5. Copy file `roles.json -> tables.json` in `server/seed` and adjust seed data
 
-6. Copy file `test_roles.js -> test_table.js` in `server/test/integration`
+6. Copy file `test_roles.js -> test_tables.js` in `server/test/integration`
 
-	- `roles -> table`
+	- `roles -> tables`
 	- `Role -> Table`
-	- `Roles -> Table`
+	- `Roles -> Tables`
 	- `role -> table`
