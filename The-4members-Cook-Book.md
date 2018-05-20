@@ -50,3 +50,7 @@ in the whole file)
 
 	- `roles`-> `tables`
 	- `RolesController`-> `TablesController`
+
+8. Copy `require` line in `server/src/routes.js` 
+
+	- `RolesController`-> `TablesController`
