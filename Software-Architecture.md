@@ -14,7 +14,7 @@ The overall architecture of 4members follows a client-server approach and is mic
 
 The decision to use Node (and NPM) on the server was well thought over and chosen in order to be able to use Javascript on the server side as well as on the client side in order to make life a little bit easier for developers working on both ends. 
 
-That's also the reason we decided on implementing the data access methods completely im Javascript on Node and 
+That's also the reason we decided on implementing the data access methods completely in Javascript on Node and 
 forget about stored procedures in the underlying PostgreSQL database. This may (or may not) have some performance
 disadvantages. But the advantage of using Javascript as much as possible should outweigh this handicap. 
 
@@ -50,8 +50,8 @@ successfully authenticated, return a bearer token that every consequent http req
 access the user's id and username.
 
 ### Third Party Authentication
-Third-party authentication, for instance through a Facebook or Twitter account, is iplemented by the use of 
-Passport.
+The decision to support authentication through third party accounts from GitHub, Facebook, Twitter, LinkedIn & Co 
+has yet to be taken.
 
 
 
