@@ -2,7 +2,7 @@ For the sake of easy access, this directory of links to resources is grouped
 according to the structure of the project. 
 
 ## General
-[4members GitHub Repo](https://github.com/rogerwinkler/4members)
+- Link to the [4members GitHub Repo](https://github.com/rogerwinkler/4members).
 
 ## Client
 []()
