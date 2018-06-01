@@ -26,6 +26,9 @@ DDL is just perfect for the job on such a relational database heavy project and 
 Thus besides SQL and the PostgreSQL DDL no additional programming language skills besides Javascript are 
 required.
 
+Multi-language feature is supported by translations and services through the database and appropriate back
+end services. Locales support by according well established open-source libraries.
+
 
 # The Backend / The Server
 
@@ -36,7 +39,8 @@ on (hopefully) free-of-charge servers in the cloud, like for instance Heroku.
 
 ##	Web Server
 Express on top of Node is used to serve HTTP-Requests coming over the network (Internet). The served routes include the version of the API (for example “.../api/v1.12/...”) to allow to run different versions of the API concurrently and thus allow clients/users to transition between releases smoothly. nodemon is installed and used to restart
-the server automatically whenever file changes are saved.
+the server automatically whenever file changes are saved. Nodemon is used to restart the node server 
+automatically after changes.
 
 ## Security
 4members makes use of CORS (Cross-Origin Resource Sharing) that uses additional HTTP headers to let a user agent gain permission to access selected resources from a server on a different origin (domain) than the site currently in use. A user agent makes a cross-origin HTTP request when it requests a resource from a different domain, protocol, or port than the one from which the current document originated.
@@ -52,7 +56,6 @@ access the user's id and username.
 ### Third Party Authentication
 The decision to support authentication through third party accounts from GitHub, Facebook, Twitter, LinkedIn & Co 
 has yet to be taken.
-
 
 
 ## Debuging
