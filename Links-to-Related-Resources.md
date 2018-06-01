@@ -50,5 +50,5 @@ resources like web tutorials, blogs and so on.
 - [Working with Environment Variables in Node.js](https://www.twilio.com/blog/2017/08/working-with-environment-variables-in-node-js.html)
 - [git](https://git-scm.com/)
 - [Cody Seibert: Full Stack Web App using Vue.js & Express.js](https://www.youtube.com/watch?v=Fa4cRMaTDUI)
-- [Cody Seibert's Tabtracker Example on GitHub](https://github.com/codyseibert/tab-tracker)
+- [Cody Seibert's Tab Tracker Example on GitHub](https://github.com/codyseibert/tab-tracker)
 - [Vinay Sahni: Best Practices for Designing a Pragmatic RESTful API](https://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api)
