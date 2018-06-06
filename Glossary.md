@@ -18,4 +18,5 @@ jwt     | Json Web Token
 npm     | Node Package Manager
 SPA     | Single Page Application
 SQL     | Standard Query Language (defined to query relational databases)
+SSR		| Server-Side Rendering
 TDD     | Test-Driven Development

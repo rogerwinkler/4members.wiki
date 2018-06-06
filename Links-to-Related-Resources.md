@@ -13,6 +13,10 @@ resources like web tutorials, blogs and so on.
 - [webpack](https://webpack.js.org/)
 - [axios](https://www.npmjs.com/package/axios): Promise based HTTP client for the browser and node.js
 - [accounting.js](http://openexchangerates.github.io/accounting.js/): simple and advanced number, money and currency formatting
+- [Material Design Icons](https://material.io/tools/icons/?style=baseline)
+- [Font Awesome](https://fontawesome.com/)
+- [Material Design Icons](https://materialdesignicons.com/)
+- [vue-material-design-icons](https://www.npmjs.com/package/vue-material-design-icons)
 
 
 ## Database - PostgreSQL
@@ -52,3 +56,4 @@ resources like web tutorials, blogs and so on.
 - [Cody Seibert: Full Stack Web App using Vue.js & Express.js](https://www.youtube.com/watch?v=Fa4cRMaTDUI)
 - [Cody Seibert's Tab Tracker Example on GitHub](https://github.com/codyseibert/tab-tracker)
 - [Vinay Sahni: Best Practices for Designing a Pragmatic RESTful API](https://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api)
+- [Five Traps to Avoid While Unit Testing Vue.js](https://engineering.doximity.com/articles/five-traps-to-avoid-while-unit-testing-vue-js)
