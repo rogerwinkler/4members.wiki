@@ -17,6 +17,7 @@ resources like web tutorials, blogs and so on.
 - [Font Awesome](https://fontawesome.com/)
 - [Material Design Icons](https://materialdesignicons.com/)
 - [vue-material-design-icons](https://www.npmjs.com/package/vue-material-design-icons)
+- [Material Design Icons - Baseline](https://material.io/tools/icons/?style=baseline)
 
 
 ## Database - PostgreSQL
