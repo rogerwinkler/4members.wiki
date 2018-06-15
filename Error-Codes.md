@@ -45,4 +45,5 @@ Error Code | Message | Description | Status
 1040 | Business unit user not found | Business unit user not found in table "business_units_users" | active
 1041 | Business unit user not found | Business unit user to be deleted does not exist | active
 1042 | Business unit user not found, id is not defined | Business unit user to be updated does not exist | active
+1043 | Full name must be of type string | Full name must be a string set up of characters | active
 2000 | *PostgreSQL's error message* | Underlying PostgreSQL error | active
